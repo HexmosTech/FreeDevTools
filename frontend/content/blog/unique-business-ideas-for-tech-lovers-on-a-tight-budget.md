@@ -80,7 +80,7 @@ Skills you already have save you months of learning. Here's a fun test. Scroll b
 
 ### 2. Check Whether People Will Actually Pay
 
-A cool idea and a paying customer aren't always the same thing. So before you build anything, go looking for the people with the problem. Hang out where they talk. Developers swap wish lists on Reddit, GitHub and Discord all day long.
+A cool idea and a paying customer aren't always the same thing. So before you build anything, go looking for the people with the problem. Hang out where they talk. Developers swap wish lists on Reddit, GitHub and Discord all day long. Nonprofits also ask supporters what they care about first, then use a [Giving Tuesday toolkit](http://donorbox.org/nonprofit-blog/giving-tuesday-toolkit) to turn that feedback into a campaign plan.
 
 If you keep seeing the same request pop up, that's a good sign. Even better is when someone says they'd happily pay for a fix. Peek at competitors too. A busy market usually means money is already changing hands.
 
