@@ -54,7 +54,7 @@ A practical structure keeps the message focused:
 
 The structure works across videos, captions, email snippets, and social posts. It also prevents the common mistake of squeezing several unrelated ideas into one small format.
 
-Strong visuals should support the message, not compete with it. Captions need to remain readable, while sound should add meaning instead of carrying information alone. This approach keeps the [content accessible](https://sproutsocial.com/insights/social-media-content-series/) during silent viewing and quick scanning.
+Strong visuals should support the message, not compete with it. Captions need to remain readable, while sound should add meaning instead of carrying information alone. This approach keeps the [content accessible](https://sproutsocial.com/insights/social-media-content-series/) during silent viewing and quick scanning. A [caption generator for video](https://invideo.io/make/video-caption-generator/) can speed up this step by adding timed captions that viewers can read without sound.
 
 ## Measure attention beyond views
 
