@@ -34,19 +34,28 @@ func setupBlogRoutes(mux *http.ServeMux, store *blog_content.Store) {
 
 		relativePath := strings.TrimSuffix(strings.TrimPrefix(path, pathPrefix+"/"), "/")
 
-		// Index: /blog/ or /blog/page/N/
+		// Index: /blog/ or /blog/N/
 		if relativePath == "" {
 			blog_controllers.HandleIndex(w, r, store, 1)
 			return
 		}
 
-		if strings.HasPrefix(relativePath, "page/") {
-			pageStr := strings.TrimPrefix(relativePath, "page/")
+		// Old /blog/page/N/ URLs redirect to /blog/N/
+		if pageStr, ok := strings.CutPrefix(relativePath, "page/"); ok {
 			page, err := strconv.Atoi(pageStr)
 			if err != nil || page < 1 {
 				http.NotFound(w, r)
 				return
 			}
+			target := pathPrefix + "/"
+			if page > 1 {
+				target += strconv.Itoa(page) + "/"
+			}
+			http.Redirect(w, r, target, http.StatusMovedPermanently)
+			return
+		}
+
+		if page, err := strconv.Atoi(relativePath); err == nil {
 			if page == 1 {
 				http.Redirect(w, r, pathPrefix+"/", http.StatusMovedPermanently)
 				return

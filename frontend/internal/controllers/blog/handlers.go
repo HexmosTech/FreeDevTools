@@ -53,7 +53,9 @@ func HandleIndex(w http.ResponseWriter, r *http.Request, store *blog_content.Sto
 
 	title := "Free DevTools Blog | Online Free DevTools by Hexmos"
 	description := "Explore practical guides, tutorials, and insights on AI, developer tools, programming, and automation from FreeDevTools."
+	canonical := config.GetSiteURL() + "/blog/"
 	if page > 1 {
+		canonical = fmt.Sprintf("%s%d/", canonical, page)
 		title = fmt.Sprintf("Free DevTools Blog - Page %d | Online Free DevTools by Hexmos", page)
 		description = fmt.Sprintf("Browse page %d of the FreeDevTools blog.", page)
 	}
@@ -67,7 +69,7 @@ func HandleIndex(w http.ResponseWriter, r *http.Request, store *blog_content.Sto
 		LayoutProps: layouts.BaseLayoutProps{
 			Title:       title,
 			Description: description,
-			Canonical:   config.GetSiteURL() + "/blog/",
+			Canonical:   canonical,
 			Keywords:    []string{"blog", "developer tools", "AI", "automation", "programming", "tutorials"},
 			PageType:    "CollectionPage",
 			ShowHeader:  true,
