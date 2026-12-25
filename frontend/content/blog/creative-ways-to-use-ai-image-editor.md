@@ -26,7 +26,7 @@ A product photographed against a white background may work well for a catalog bu
 
 Pollo AI lets you [turn product photos into realistic lifestyle images](https://pollo.ai/ai-product-staging) by placing an existing product in a setting that reflects how customers might use it.
 
-For example, upload a photograph of a ceramic mug and describe a cozy breakfast table with morning sunlight. Review the mug's shape, handle, and color before using the approved image in a promotional post.
+For example, upload a photograph of a ceramic mug and describe a cozy breakfast table with morning sunlight. Review the mug's shape, handle, and color before using the approved image in a promotional post. For a video version of the post, upload the photo to an [advertisement maker](https://invideo.io/make/ad-maker/) like invideo to create product ads and describe the offer. Open on the sunlit breakfast table, then show the price beside the mug.
 
 ![Pollo AI product staging page showing a body butter jar and a perfume bottle placed in warm, styled scenes](/freedevtools/public/blog/creative-ways-to-use-ai-image-editor/product-staging.webp)
 

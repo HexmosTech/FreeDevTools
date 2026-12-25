@@ -24,7 +24,7 @@ Video has always been the most capital-intensive content format, and capital has
 
 The same asymmetry shows up inside large organizations. Developer advocates and engineering managers building personal branding for women in tech routinely wait weeks for a shared creative team, then lose the news cycle they were trying to enter. Visibility becomes a queueing problem rather than a merit problem.
 
-When the cost per asset drops far enough, that queue stops mattering. Teams shift from producing one polished film per quarter to testing twenty variations per month, and testing is where learning lives. A lean team can now discover which explanation of its API actually holds attention — something no amount of budget guaranteed before.
+When the cost per asset drops far enough, that queue stops mattering. Teams shift from producing one polished film per quarter to testing twenty variations per month, and testing is where learning lives. For instance, a technical founder can ask an [AI video generator](https://invideo.io/make/ai-video-generator/) to create two versions of the same product walkthrough, one opening with an API request and the other showing the end result first. A lean team can now discover which explanation of its API actually holds attention — something no amount of budget guaranteed before.
 
 ## From Campaign Thinking to Continuous Publishing
 
