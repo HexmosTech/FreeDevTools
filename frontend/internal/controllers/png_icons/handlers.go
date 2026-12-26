@@ -31,6 +31,7 @@ import (
 	"fdt-templ/components/layouts"
 	png_icons_pages "fdt-templ/components/pages/png_icons"
 	"fdt-templ/internal/config"
+	"fdt-templ/internal/seo"
 	png_icons_db "fdt-templ/internal/db/png_icons"
 
 	"github.com/a-h/templ"
@@ -146,7 +147,7 @@ func HandleIndex(w http.ResponseWriter, r *http.Request, db *png_icons_db.DB, pa
 		Description:  description,
 		Keywords:     keywords,
 		ShowHeader:   true,
-		Canonical:    config.GetSiteURL() + "/png_icons/",
+		Canonical:    seo.PagedURL(config.GetSiteURL()+"/png_icons/", page),
 		ThumbnailUrl: siteBannerUrl,
 		OgImage:      siteBannerUrl,
 		TwitterImage: siteBannerUrl,
@@ -219,6 +220,7 @@ func HandleCategory(w http.ResponseWriter, r *http.Request, db *png_icons_db.DB,
 	if title == "" {
 		title = fmt.Sprintf("%s PNG Icons - Free Download & Edit | Online Free DevTools by Hexmos", category)
 	}
+	title = seo.PagedTitle(title, page)
 	description := cluster.Description
 	if description == "" {
 		description = fmt.Sprintf("Download free %s PNG icons. High quality vector graphics for your projects.", category)
@@ -232,7 +234,7 @@ func HandleCategory(w http.ResponseWriter, r *http.Request, db *png_icons_db.DB,
 		Title:        title,
 		Description:  description,
 		ShowHeader:   true,
-		Canonical:    fmt.Sprintf("%s/png_icons/%s/", config.GetSiteURL(), category),
+		Canonical:    seo.PagedURL(fmt.Sprintf("%s/png_icons/%s/", config.GetSiteURL(), category), page),
 		ThumbnailUrl: siteBannerUrl,
 		OgImage:      siteBannerUrl,
 		TwitterImage: siteBannerUrl,

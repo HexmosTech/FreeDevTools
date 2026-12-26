@@ -1,5 +1,7 @@
 package layouts
 
+import "fdt-templ/internal/seo"
+
 // BaseLayoutProps contains all properties needed for the base layout
 // This struct is used by both templ templates and Go code
 type BaseLayoutProps struct {
@@ -36,3 +38,15 @@ type BaseLayoutProps struct {
 	HideBanner      bool
 }
 
+// withSEODefaults trims long tags and adds the site banner when a page has no share image.
+func withSEODefaults(props BaseLayoutProps) BaseLayoutProps {
+	props.Title = seo.FitTitle(props.Title)
+	props.Description = seo.FitDescription(props.Description)
+	if props.OgImage == "" {
+		props.OgImage = seo.DefaultShareImage
+	}
+	if props.TwitterImage == "" {
+		props.TwitterImage = props.OgImage
+	}
+	return props
+}

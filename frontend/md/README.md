@@ -1,5 +1,7 @@
 # FDT Templ Project
 
+> **Outdated.** Use the [local setup](../../docs/local-setup.md) and [deployment](../../docs/deployment.md) guides instead.
+
 A starter project using [Templ](https://templ.guide), [Templ UI](https://templui.io), and Tailwind CSS.
 
 ## Prerequisites

@@ -1,7 +1,6 @@
 package tools
 
 import (
-	"fdt-templ/components"
 	"fdt-templ/components/pages/t"
 	"fdt-templ/internal/db/tools"
 	"net/http"
@@ -27,7 +26,7 @@ func HandleIndex(w http.ResponseWriter, r *http.Request) {
 // HandleTool renders a specific tool page.
 func HandleTool(w http.ResponseWriter, r *http.Request, slug string, toolsConfig *tools.Config) {	
 	// Check if tool exists in config
-	tool, ok := toolsConfig.GetTool(slug)
+	_, ok := toolsConfig.GetTool(slug)
 	if !ok {
 		http.NotFound(w, r)
 		return
@@ -144,6 +143,6 @@ func HandleTool(w http.ResponseWriter, r *http.Request, slug string, toolsConfig
 		return
 	}
 
-	handler := templ.Handler(components.Layout(tool.Title, component))
+	handler := templ.Handler(component)
 	handler.ServeHTTP(w, r)
 }

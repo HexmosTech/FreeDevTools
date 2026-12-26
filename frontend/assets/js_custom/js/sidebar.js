@@ -57,7 +57,8 @@
         const sidebar = document.getElementById('sidebar');
         return sidebar ? sidebar.classList.contains('sidebar-collapsed') : false;
     }
-    function setCollapsed(collapsed) {
+    // With overContent the sidebar opens on top of the page, so the page does not move.
+    function setCollapsed(collapsed, overContent) {
         const sidebar = document.getElementById('sidebar');
         const layoutContainer = document.getElementById('layout-container');
         const profileContainer = document.getElementById('sidebar-profile-container');
@@ -67,7 +68,7 @@
             if (layoutContainer) layoutContainer.classList.add('sidebar-collapsed-layout');
         } else {
             sidebar.classList.remove('sidebar-collapsed');
-            if (layoutContainer) layoutContainer.classList.remove('sidebar-collapsed-layout');
+            if (layoutContainer && !overContent) layoutContainer.classList.remove('sidebar-collapsed-layout');
         }
         window.sidebarCollapsed = collapsed;
         if (profileContainer) profileContainer.setAttribute('data-collapsed', collapsed ? 'true' : 'false');
@@ -128,7 +129,7 @@
         if (!isDesktop()) return;
         sidebar.addEventListener('mouseenter', function () {
             if (leaveTimer) { clearTimeout(leaveTimer); leaveTimer = null; }
-            if (isCollapsed() && !isPinned()) setCollapsed(false);
+            if (isCollapsed() && !isPinned()) setCollapsed(false, true);
         });
         sidebar.addEventListener('mouseleave', function () {
             if (!isDesktop() || isPinned()) return;
