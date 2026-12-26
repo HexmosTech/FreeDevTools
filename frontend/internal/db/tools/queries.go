@@ -58,3 +58,14 @@ func GetAllUniqueTools() []Tool {
 	}
 	return uniqueTools
 }
+
+// GetToolVariations returns tools that open a larger tool on one task, like the JSON validator.
+func GetToolVariations() []Tool {
+	var variations []Tool
+	for _, tool := range ToolsList {
+		if tool.VariationOf != "" {
+			variations = append(variations, tool)
+		}
+	}
+	return variations
+}

@@ -293,7 +293,7 @@ func (sg *SchemaGenerator) GenerateSchema() map[string]interface{} {
 		}
 		schema["name"] = name
 		schema["description"] = sg.props.Description
-		schema["applicationCategory"] = "DeveloperTool"
+		schema["applicationCategory"] = "DeveloperApplication"
 		schema["operatingSystem"] = "Any"
 		if isMcpRepository {
 			schema["browserRequirements"] = "Requires Node.js, MCP Client"
@@ -310,6 +310,8 @@ func (sg *SchemaGenerator) GenerateSchema() map[string]interface{} {
 				}
 			}
 		} else {
+			// Our own tools run in the browser; only WebApplication allows browserRequirements.
+			schema["@type"] = "WebApplication"
 			schema["browserRequirements"] = "Requires JavaScript. Requires HTML5."
 		}
 		if sg.props.SoftwareVersion != "" {
@@ -319,7 +321,9 @@ func (sg *SchemaGenerator) GenerateSchema() map[string]interface{} {
 			schema["featureList"] = sg.props.Features
 		}
 		schema["keywords"] = keywordsStr
-		schema["screenshot"] = sg.props.OgImage
+		if sg.props.OgImage != "" {
+			schema["screenshot"] = sg.props.OgImage
+		}
 		schema["offers"] = map[string]interface{}{
 			"@type":         "Offer",
 			"price":         "0",

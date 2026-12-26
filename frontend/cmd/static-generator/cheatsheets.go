@@ -158,7 +158,7 @@ func GenerateCheatsheets() {
 		layoutProps := layouts.BaseLayoutProps{
 			Title:       title,
 			Description: description,
-			Canonical:   siteURL + "/c/",
+			Canonical:   siteURL + "/c/" + relPath,
 			ShowHeader:  true,
 		}
 
@@ -235,7 +235,7 @@ func GenerateCheatsheets() {
 			layoutProps := layouts.BaseLayoutProps{
 				Title:       title,
 				Description: description,
-				Canonical:   fmt.Sprintf("%s/c/%s/", siteURL, cat.Slug),
+				Canonical:   siteURL + "/c/" + relPath,
 				ShowHeader:  true,
 			}
 

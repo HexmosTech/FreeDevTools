@@ -754,7 +754,7 @@ func FetchManPagesPageData(db *man_pages.DB, category, subcategory, slug string)
 	}
 
 	title := fmt.Sprintf("%s - Manual Page | Free DevTools by Hexmos", manPage.Title)
-	description := fmt.Sprintf("Read the manual page for %s", manPage.Title)
+	description := fmt.Sprintf("Read the full manual page online for %s. Includes usage details and links to related commands.", strings.TrimRight(manPage.Title, ". "))
 
 	// Keywords for Ethical Ads
 	keywords := []string{
@@ -825,7 +825,7 @@ func FetchManPagesPageDataFromFull(manPage *man_pages.ManPage, category, subcate
 	}
 
 	title := fmt.Sprintf("%s - Manual Page | Free DevTools by Hexmos", manPage.Title)
-	description := fmt.Sprintf("Read the manual page for %s", manPage.Title)
+	description := fmt.Sprintf("Read the full manual page online for %s. Includes usage details and links to related commands.", strings.TrimRight(manPage.Title, ". "))
 
 	// Keywords for Ethical Ads
 	keywords := []string{

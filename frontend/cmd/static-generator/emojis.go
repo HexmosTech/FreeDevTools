@@ -274,7 +274,7 @@ func GenerateEmojis() {
 			layoutProps := layouts.BaseLayoutProps{
 				Title:       title,
 				Description: description,
-				Canonical:   fmt.Sprintf("%s/emojis/%s/", siteURL, catSlug),
+				Canonical:   siteURL + "/emojis/" + relPath,
 				ShowHeader:  true,
 			}
 

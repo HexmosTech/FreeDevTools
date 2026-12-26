@@ -5,6 +5,12 @@ import { createRoot } from 'react-dom/client';
 const roots = new WeakMap<HTMLElement, any>();
 
 const renderDynamic = (e: HTMLElement, importFn: () => Promise<any>, props = {}) => {
+    // Keep the tool name on screen until the tool itself has loaded.
+    const intro = e.querySelector('[data-tool-intro]')?.outerHTML;
+    const fallback = intro
+        ? React.createElement('div', { style: { display: 'flow-root' }, dangerouslySetInnerHTML: { __html: intro } })
+        : React.createElement('div', { className: 'p-4 text-center' }, '');
+
     let root = roots.get(e);
     if (!root) {
         root = createRoot(e);
@@ -15,7 +21,7 @@ const renderDynamic = (e: HTMLElement, importFn: () => Promise<any>, props = {})
     root.render(
         React.createElement(
             Suspense,
-            { fallback: React.createElement('div', { className: 'p-4 text-center' }, '') },
+            { fallback },
             React.createElement(Component, props)
         )
     );

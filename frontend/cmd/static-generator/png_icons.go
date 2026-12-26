@@ -14,6 +14,7 @@ import (
 	"fdt-templ/components/layouts"
 	png_icons_pages "fdt-templ/components/pages/png_icons"
 	"fdt-templ/internal/config"
+	"fdt-templ/internal/seo"
 	png_icons_db "fdt-templ/internal/db/png_icons"
 	"fdt-templ/internal/static_cache"
 
@@ -163,7 +164,7 @@ func GeneratePNGIcons() {
 			Description: "Download 50k+ free PNG icons instantly. High quality, no registration required.",
 			Keywords:    []string{"png icons", "vector graphics", "free icons", "download icons"},
 			ShowHeader:  true,
-			Canonical:   siteURL + "/png_icons/",
+			Canonical:   siteURL + "/png_icons/" + relPath,
 		}
 
 		data := png_icons_pages.PNGIndexData{
@@ -224,6 +225,7 @@ func GeneratePNGIcons() {
 			if title == "" {
 				title = fmt.Sprintf("%s PNG Icons - Free Download & Edit | Online Free DevTools by Hexmos", category)
 			}
+			title = seo.PagedTitle(title, p)
 			description := cluster.Description
 			if description == "" {
 				description = fmt.Sprintf("Download free %s PNG icons. High quality vector graphics for your projects.", category)
@@ -233,7 +235,7 @@ func GeneratePNGIcons() {
 				Title:       title,
 				Description: description,
 				ShowHeader:  true,
-				Canonical:   fmt.Sprintf("%s/png_icons/%s/", siteURL, category),
+				Canonical:   siteURL + "/png_icons/" + relPath,
 			}
 
 			headingTitle := strings.TrimSpace(strings.Split(title, "|")[0])
