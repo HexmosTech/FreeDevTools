@@ -28,49 +28,31 @@ cd freedevtools
 git checkout -b feature/amazing-new-tool
 ```
 
-### 3. Prerequisites
+### 3. Set Up the Project
 
-Check Node version:
+Follow the [local setup guide](docs/local-setup.md).
 
-```bash
-lovestaco@i3nux-mint:~/hex/FreeDevTools/frontend$ node -v
-v22.17.0
-```
+### 4. Add Your Tool
 
-Install **make** if not already installed:
+Copy how an existing tool is built, for example `slugify-string`:
 
-- Debian/Ubuntu: `sudo apt install make`
-- Fedora: `sudo dnf install make`
-- Arch: `sudo pacman -S make`
-- Windows: `choco install make`
-
-Open the **frontend** folder in your editor:
-![image](https://hackmd.io/_uploads/H1UOIEF2lx.png)
-
-Install dependencies:
-
-```bash
-npm i
-```
-
-### 4. Generate Pages for Your Tool
-
-```bash
-make gen tool=gemini-schema-validator
-```
-
-![image](https://hackmd.io/_uploads/BkVEO4F2lx.png)
+| Part | Where |
+|---|---|
+| Interactive tool (React) | `frontend/frontend/components/tools/<tool>/` |
+| Loader entry | `frontend/frontend/index.ts` |
+| Page (Templ) | `frontend/components/pages/t/<tool>.templ` |
+| Title, description and keywords | `frontend/internal/db/tools/` |
+| Route | `frontend/internal/controllers/tools/handlers.go` |
 
 ### 5. Run the Project
 
 ```bash
+cd frontend
 make run
 ```
 
 Open in browser:
-👉 [http://localhost:4321/freedevtools](http://localhost:4321/freedevtools)
-
-![image](https://hackmd.io/_uploads/S1kf04Khll.png)
+👉 [http://localhost:4321/freedevtools/](http://localhost:4321/freedevtools/)
 
 ### 6. Commit and Push
 
@@ -84,27 +66,20 @@ git push origin feature/amazing-new-tool
 
 Request a review. You can also ping us on Discord (invite below).
 
-## Astro Project Structure
+## Project Structure
 
 ```
-freedevtools/
-├── frontend/                 # Astro frontend application
-│   ├── src/
-│   │   ├── components/      # React components
-│   │   ├── pages/           # Pages
-│   │       ├── t/           # Tool directory
-│   │           ├── gemini-schema-validator/
-│   │               ├── index.astro
-│   │               ├── _GeminiSchemaValidator.tsx
-│   │               ├── _GeminiSchemaValidatorSkeleton.tsx
-│   ├── config/              # Config files
-│   ├── styles/              # CSS and styling
-│   ├── public/              # Static assets
-│   └── package.json         # Dependencies
-├── backend/                 # Backend services (coming soon)
-├── .github/                 # GitHub workflows
-├── LICENSE                  # MIT License
-└── README.md                # Documentation
+FreeDevTools/
+├── frontend/                # Main website: Go server, Templ pages, React tools
+│   ├── cmd/                 # Server, middleware and static page generator
+│   ├── components/          # Templ pages and layouts
+│   ├── frontend/            # React components
+│   ├── internal/            # Config, database and request handling code
+│   └── Makefile             # All build, run and deploy commands
+├── b2-manager/              # Tool for editing the shared databases safely
+├── search-index/            # Builds the search data
+├── vscode-extension/        # VS Code extension
+└── docs/                    # Setup and deployment guides
 ```
 
 ## Code Style Guidelines

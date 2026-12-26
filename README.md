@@ -24,37 +24,17 @@ A curated collection of 1,25,000+ free resources, icons, cheat sheets, and TLDRs
 
 ## Quick Start
 
-1. **Clone the repository**
+```bash
+git clone https://github.com/HexmosTech/FreeDevTools.git
+cd FreeDevTools/frontend
+make install
+make run
+```
 
-   ```bash
-   git clone https://github.com/yourusername/freedevtools.git
-   cd freedevtools
-   ```
+The site needs two private config files and the databases before it will start.
 
-2. **Install dependencies**
-
-   ```bash
-   cd frontend
-   npm install
-   ```
-
-3. **Run development server**
-
-   ```bash
-   make run
-   ```
-
-4. **Run production server**
-
-   ```bash
-   make start-prod
-   ```
-
-   To skip sitemap generation in the background when starting the production server, use:
-
-   ```bash
-   make start-prod SKIP_SITEMAP=1
-   ```
+- [Local setup](docs/local-setup.md)
+- [Deployment](docs/deployment.md)
 
 ---
 

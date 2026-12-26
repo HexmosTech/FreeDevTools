@@ -1,5 +1,7 @@
 # FreeDevTools Static Generator
 
+> For releasing, timings and known problems, see the [deployment guide](../../../docs/deployment.md).
+
 This directory contains the tools and scripts used to pre-render the dynamic Go `templ` components into static `.html` files. The static engine serves these generated HTML files directly (via Nginx or a lightweight middleware layer) to significantly boost load speeds, SEO performance, and reliability, rather than running server-side queries on every request.
 
 ## How the Stitching works
