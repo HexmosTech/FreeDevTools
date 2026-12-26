@@ -30,7 +30,7 @@ func oneDayCachePath(path string) bool {
 }
 
 // CacheHeaders sets Cache-Control and X-Content-Type-Options.
-// noCachePath gets no-cache; index.js/output.css get 1-day cache; everything else gets long-lived cache.
+// noCachePath gets no-cache; index.js/output.css get 1-day cache; pages are rechecked by browsers; other files get long-lived cache.
 func CacheHeaders(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		path := r.URL.Path
@@ -48,6 +48,9 @@ func CacheHeaders(next http.Handler) http.Handler {
 			w.Header().Set("Expires", "0")
 		} else if oneDayCachePath(path) {
 			w.Header().Set("Cache-Control", "public, max-age="+strconv.Itoa(oneDaySeconds)+", no-transform")
+		} else if strings.HasSuffix(path, "/") {
+			// Browsers check pages on each visit; Cloudflare keeps them for a year.
+			w.Header().Set("Cache-Control", "public, max-age=0, must-revalidate, s-maxage="+strconv.Itoa(oneYearSeconds)+", no-transform")
 		} else {
 			w.Header().Set("Cache-Control", "public, max-age="+strconv.Itoa(oneYearSeconds)+", no-transform")
 		}

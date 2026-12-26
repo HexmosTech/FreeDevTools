@@ -16,17 +16,18 @@ import (
 	"fdt-templ/internal/db/tools"
 
 	"fdt-templ/internal/types"
+	"fdt-templ/internal/version"
 )
 
 func CheckETag(w http.ResponseWriter, r *http.Request, updatedAt string) bool {
 	if updatedAt == "" {
 		return false
 	}
-	// Use Weak ETag to survive Cloudflare/compression middleware
-	etag := "W/\"" + updatedAt + "\""
+	// Weak ETag survives Cloudflare compression.
+	// Include the app version, so a new release counts as a change.
+	etag := "W/\"" + version.Version + "-" + updatedAt + "\""
 
 	w.Header().Set("ETag", etag)
-	w.Header().Set("Last-Modified", updatedAt)
 
 	// Check If-None-Match (ETag)
 	if match := r.Header.Get("If-None-Match"); match != "" {
@@ -35,14 +36,6 @@ func CheckETag(w http.ResponseWriter, r *http.Request, updatedAt string) bool {
 		cleanEtag := strings.TrimPrefix(etag, "W/")
 
 		if cleanMatch == cleanEtag {
-			w.WriteHeader(http.StatusNotModified)
-			return true
-		}
-	}
-
-	// Check If-Modified-Since
-	if since := r.Header.Get("If-Modified-Since"); since != "" {
-		if since == updatedAt {
 			w.WriteHeader(http.StatusNotModified)
 			return true
 		}
