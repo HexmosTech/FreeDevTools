@@ -133,15 +133,16 @@ func (db *DB) GetRepoCategories() ([]RepoCategory, error) {
 		"tool", "library", "cli", "server", "framework",
 		"plugin", "mobile", "desktop", "sdk", "sample",
 		"api", "container", "graphics",
+		"gaming", "cryptocurrency", "health", "fitness", "finance",
 	}
 
     // Use the IN clause to filter at the source
     // Note: If this list grows huge, consider a separate table or a join,
-    // but for 13 strings, this is perfectly fine.
+    // but for 18 strings, this is perfectly fine.
     query := `
         SELECT repo_type, repo_count, updated_at
         FROM ipm_category
-        WHERE repo_type IN (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        WHERE repo_type IN (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ORDER BY repo_count DESC
     `
 
