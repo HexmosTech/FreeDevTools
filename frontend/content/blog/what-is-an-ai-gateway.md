@@ -50,6 +50,8 @@ A routing gateway decides where a request goes and how much it costs, while a se
 
 Most developers meet the routing kind first. LiteLLM is a well-known open-source example: it puts many providers behind a single OpenAI-style API and handles things like fallbacks and spend tracking. If your main headache is juggling providers, keys, and bills, that's what you want.
 
+Teams running self-hosted models face a slightly different routing problem. When traffic grows across multiple GPU replicas, a gateway has to watch live queue depths and cache states instead of just API rate limits. That kind of workload-aware routing is what makes <a href="https://buoyant.io/use-cases/every-app-model-and-tenant-gets-an-slo/" rel="sponsored">holding LLM inference to latency targets</a> realistic when several apps or tenants share the same cluster.
+
 Security gateways look at a different layer: the content itself. A customer's email address inside a support transcript, an AWS key pasted into a debugging session, a tool call that's about to send a file somewhere it shouldn't. With coding agents in the mix, a human doesn't always type that content. The agent builds the prompt from files, terminal output, and web pages, so sensitive data can end up in a request nobody actually wrote.
 
 Routing gateways are built to pick the right model and keep costs down. Security-focused ones sit in the same spot but answer a different question: what went out, to whom, and whether it should have. [AI gateways such as Formal](https://www.formal.ai/) fall into the second group: Formal sees every prompt, response, and tool call between agents, model providers, and MCP servers, and can allow, block, or rewrite a request, or mask sensitive data before it leaves.
