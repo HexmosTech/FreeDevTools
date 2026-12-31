@@ -2,6 +2,8 @@ package blog
 
 import (
 	"bytes"
+	"fmt"
+	"html"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -39,6 +41,31 @@ func slugFromFilename(name string) string {
 }
 
 var imgTagPattern = regexp.MustCompile(`<img\s`)
+
+// sponsoredLinkPattern matches exactly one raw HTML shape that a post may use:
+// an https link marked rel="sponsored" with plain text inside. Every other raw
+// HTML tag stays dropped by the Markdown renderer.
+var sponsoredLinkPattern = regexp.MustCompile(`<a href="(https://[^"<>\s]+)" rel="sponsored">([^<>"]+)</a>`)
+
+// protectSponsoredLinks swaps each allowed sponsored link for a placeholder so
+// the Markdown renderer leaves it alone. restoreSponsoredLinks puts it back.
+func protectSponsoredLinks(src []byte) ([]byte, []string) {
+	var links []string
+	out := sponsoredLinkPattern.ReplaceAllFunc(src, func(m []byte) []byte {
+		sub := sponsoredLinkPattern.FindSubmatch(m)
+		links = append(links, fmt.Sprintf(`<a href="%s" rel="sponsored">%s</a>`,
+			html.EscapeString(string(sub[1])), html.EscapeString(string(sub[2]))))
+		return []byte(fmt.Sprintf("FDTSPONSOREDLINK%dX", len(links)-1))
+	})
+	return out, links
+}
+
+func restoreSponsoredLinks(rendered string, links []string) string {
+	for i, l := range links {
+		rendered = strings.Replace(rendered, fmt.Sprintf("FDTSPONSOREDLINK%dX", i), l, 1)
+	}
+	return rendered
+}
 
 // lazyLoadImages adds loading/decoding hints to every inline article image
 // so below-the-fold screenshots don't block page render.
@@ -78,14 +105,15 @@ func (s *Store) reload() error {
 
 		ctx := parser.NewContext()
 		var buf bytes.Buffer
-		if err := md.Convert(raw, &buf, parser.WithContext(ctx)); err != nil {
+		protected, sponsored := protectSponsoredLinks(raw)
+		if err := md.Convert(protected, &buf, parser.WithContext(ctx)); err != nil {
 			continue
 		}
 
 		metaData := meta.Get(ctx)
 		post := &Post{
 			Slug:        slugFromFilename(e.Name()),
-			HTMLContent: lazyLoadImages(buf.String()),
+			HTMLContent: lazyLoadImages(restoreSponsoredLinks(buf.String(), sponsored)),
 		}
 		if v, ok := metaData["slug"].(string); ok && v != "" {
 			post.Slug = v
